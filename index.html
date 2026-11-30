@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algorithm Explorer | Smart Delivery Route Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+<nav><span class="logo">Algorithm<span>Explorer</span></span><span class="tag">DAA PROJECT</span></nav>
+<div class="hero-content"><p class="eyebrow">LEARN • COMPARE • EXPLORE</p><h1>One route problem.<br><span>Four algorithms.</span></h1><p>Find the shortest delivery route between locations using four graph algorithms.</p><a class="primary-link" href="#solver">Try the route planner ↓</a></div>
+</header>
+<main>
+<section class="intro">
+<div><p class="eyebrow">THE REAL-WORLD PROBLEM</p><h2>What is Smart Delivery Route Planning?</h2><p>A delivery driver must travel from a warehouse to a destination through connected locations. Each road has a distance. The goal is to find the route with the lowest total distance.</p></div>
+<div class="info-card"><h3>Why does it matter?</h3><p>Delivery companies use route planning to reduce travel distance, fuel costs and delivery time.</p><h3>What will we compute?</h3><p>We compare the shortest distance, selected route, algorithm steps, pseudocode and time complexity.</p></div>
+</section>
+<section class="solver" id="solver">
+<div class="section-heading"><p class="eyebrow">INTERACTIVE WORKSPACE</p><h2>Plan your delivery route</h2><p>Enter a distance matrix. Use 0 on the diagonal and -1 where no direct road exists.</p></div>
+<form id="routeForm" class="input-card">
+<label for="locations">Location names (comma-separated)</label><input id="locations" value="Warehouse, Market, Hospital, Mall" placeholder="A, B, C, D">
+<label for="matrix">Distance matrix (one row per line, comma-separated)</label><textarea id="matrix" rows="5">0, 4, 2, -1
+4, 0, 1, 5
+2, 1, 0, 8
+-1, 5, 8, 0</textarea>
+<div class="form-grid"><div><label for="source">Start location</label><select id="source"></select></div><div><label for="destination">Destination</label><select id="destination"></select></div></div>
+<p class="hint">Example road distances are in kilometres. The matrix must be square and symmetric for a two-way road network.</p>
+<p id="error" class="error" role="alert"></p><button type="submit" class="primary-button">Find Shortest Route</button>
+</form>
+<section id="results" class="results hidden" aria-live="polite">
+<div class="result-top"><div><p class="eyebrow">YOUR ROUTE REQUEST</p><h3 id="inputSummary"></h3></div><span class="status">Calculation completed</span></div>
+<div class="tabs" role="tablist" aria-label="Choose an algorithm">
+<button class="tab active" data-algorithm="dijkstra" type="button">Dijkstra</button><button class="tab" data-algorithm="bellman" type="button">Bellman-Ford</button><button class="tab" data-algorithm="floyd" type="button">Floyd-Warshall</button><button class="tab" data-algorithm="brute" type="button">Brute Force</button>
+</div>
+<article class="algorithm-panel">
+<div class="panel-heading"><div><p class="eyebrow">SELECTED APPROACH</p><h2 id="algorithmTitle"></h2></div><span id="complexity" class="complexity"></span></div>
+<h3>1. How this algorithm works</h3><ol id="steps"></ol>
+<h3>2. Algorithm code</h3><p class="code-help">The main logic used by this approach:</p><pre class="code-box"><code id="algorithmCode"></code></pre>
+<h3>3. Output</h3><div class="answer-grid">
+<div><span class="metric-label">Shortest distance</span><strong id="distance">-</strong></div>
+<div><span class="metric-label">Delivery route</span><strong id="route">-</strong></div>
+<div><span class="metric-label">Visited locations</span><strong id="visited">-</strong></div>
+</div><p id="note" class="note"></p>
+</article></section></section>
+<section class="comparison"><p class="eyebrow">KEY LEARNING</p><h2>Compare the approaches</h2><p>Dijkstra repeatedly selects the nearest unvisited location and works with non-negative weights. Bellman-Ford relaxes all edges repeatedly and can handle negative edges. Floyd-Warshall finds shortest paths between every pair of locations. Brute Force checks every simple path and is practical only for small graphs.</p></section>
+</main><footer>Algorithm Explorer · Smart Delivery Route Planner · DAA Project</footer>
+<script src="script.js"></script>
+</body></html>
